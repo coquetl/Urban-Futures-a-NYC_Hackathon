@@ -39,18 +39,18 @@ http://nyc-resilience-eb.eba-3cjq6jn9.us-east-1.elasticbeanstalk.com/
 The **Resilience Agent** is an AI-powered system designed to support climate resilience decision-making in New York City by translating complex, multi-source risk data into actionable insight.
 
 ---
-
-
-Flooding details:
-GI_summary.ipynb uses the files of Geo location of neighbours and green infrasrtucture : raw_Green_Infrastructure_-1640563199456598377.csv and raw_nta_geojson_file.txt
-
-To filter the Green Infrastructures in the zones : gi_filtered_qn25_qn26_qn27.csv
-To extract the main characteritics of the neighboroughs (size, cooridnates, area, ...) : gi_summary_by_nta.csv
-
-With file mapping_data.ipynb you can then plot it to visualize it.
-
-The generated_inp files are taken by Modeling.ipynb as parameters for the simulation.
-The outputs files are then stocked and concatenate to create subcatchment_runoff_summary_all_models.csv
-
+  
+  
+Flooding details:  
+GI_summary.ipynb uses the files of Geo location of neighbours and green infrasrtucture : raw_Green_Infrastructure_-1640563199456598377.csv and raw_nta_geojson_file.txt  
+  
+To filter the Green Infrastructures in the zones : gi_filtered_qn25_qn26_qn27.csv  
+To extract the main characteritics of the neighboroughs (size, cooridnates, area, ...) : gi_summary_by_nta.csv  
+  
+With file mapping_data.ipynb you can then plot it to visualize it.  
+  
+The generated_inp files are taken by Modeling.ipynb as parameters for the simulation.  
+The outputs files are then stocked and concatenate to create subcatchment_runoff_summary_all_models.csv  
+   
 
 

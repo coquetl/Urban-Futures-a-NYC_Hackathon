@@ -1,0 +1,4 @@
+NTACode,NTAName,n_assets,total_asset_area_sqft,mean_asset_area_sqft,median_asset_area_sqft,n_tree,total_asset_area_m2,total_asset_area_acres
+QN25,Corona,105,7268.0,69.21904761904761,58.5,78,675.219004,0.16685032139577594
+QN26,North Corona,85,5133.0,60.38823529411765,52.0,44,476.871099,0.11783746556473829
+QN27,East Elmhurst,78,5110.0,65.51282051282051,54.0,14,474.73433,0.11730945821854913

@@ -1,0 +1,10 @@
+shiny
+seaborn
+python = 3.11
+pandas
+folium
+jupyter
+sodapy
+ipyleaflet
+geopandas
+openpyxl

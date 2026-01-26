@@ -1,0 +1,87 @@
+[TITLE]
+Flushing GI demo (SWMM 5.2.4)
+
+[OPTIONS]
+FLOW_UNITS           CFS
+INFILTRATION         HORTON
+FLOW_ROUTING         KINWAVE
+START_DATE           01/01/2020
+START_TIME           00:00:00
+END_DATE             01/01/2020
+END_TIME             06:00:00
+REPORT_STEP          00:05:00
+WET_STEP             00:05:00
+DRY_STEP             01:00:00
+ROUTING_STEP         00:01:00
+
+[RAINGAGES]
+;Name  Format   Interval SCF  Source
+RG1    VOLUME   1:00     1.0  TIMESERIES TS1
+
+[TIMESERIES]
+;Name Date       Time   Value
+TS1 01/01/2020 00:00 0.05
+TS1 01/01/2020 01:00 0.15
+TS1 01/01/2020 02:00 0.30
+TS1 01/01/2020 03:00 0.25
+TS1 01/01/2020 04:00 0.20
+TS1 01/01/2020 05:00 0.05
+
+[SUBCATCHMENTS]
+;Name  RainGage  Outlet  Area  %Imperv  Width  Slope  CurbLen
+S1     RG1       J1      10    80       1000   0.01   0
+
+[SUBAREAS]
+;Subcatch  N-Imp  N-Perv  S-Imp  S-Perv  %Zero  RouteTo
+S1         0.01   0.05    0.1    0.3     25     OUTLET
+
+[INFILTRATION]
+;Subcatch  MaxRate  MinRate  Decay  DryTime
+S1         50       10       5      7
+
+[JUNCTIONS]
+;Name  Elev  MaxDepth
+J1     10    5
+
+[OUTFALLS]
+;Name  Elev  Type
+O1     0     FREE
+
+[CONDUITS]
+;Name  From  To  Length  Roughness  InOffset  OutOffset  InitFlow  MaxFlow
+C1     J1    O1  500     0.02       0         0          0         0
+
+[XSECTIONS]
+;Link  Shape     Geom1  Geom2  Geom3  Geom4  Barrels
+C1     CIRCULAR  3      0      0      0      1
+
+; ------------------------------
+; LID (Green Infrastructure)
+; NOTE: SWMM 5.2.4 uses BIO-RETENTION CELL as "BC"
+; We'll define a simple bioretention cell (rain garden).
+; ------------------------------
+
+[LID_CONTROLS]
+;Name        Type
+RainGarden   BC
+
+;SURFACE:  StorHt  VegFrac  Rough  SurfSlope  X0
+RainGarden   SURFACE   0.33    0.2     0.1     0.5       5
+
+;SOIL:     Thick  Por  FC   WP   Ksat  Kslope  Suction
+RainGarden   SOIL      0.98   0.45 0.25 0.10  10    0       3.5
+
+;STORAGE:  Height  VoidFrac  Ksat  Kclog
+RainGarden   STORAGE   0.98   0.75     10    0
+
+;DRAIN:    Coeff  Expon  Offset  Delay
+RainGarden   DRAIN     0      0      0       0
+
+[LID_USAGE]
+;Subcatch  LID        Number  Area   Width  InitSat  FromImp  ToPerv  RptFile  DrainTo  FromPerv
+S1         RainGarden  30      269     0       0        25       0       *       *         0
+
+[REPORT]
+SUBCATCHMENTS ALL
+NODES ALL
+LINKS ALL

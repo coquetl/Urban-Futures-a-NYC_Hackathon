@@ -1,0 +1,259 @@
+
+  EPA STORM WATER MANAGEMENT MODEL - VERSION 5.2 (Build 5.2.4)
+  PYSWMM TOOLKIT API - VERSION v1.0 (2025-12-04)
+  ------------------------------------------------------------
+
+  
+  ****************
+  Analysis Options
+  ****************
+  Flow Units ............... CFS
+  Process Models:
+    Rainfall/Runoff ........ YES
+    RDII ................... NO
+    Snowmelt ............... NO
+    Groundwater ............ NO
+    Flow Routing ........... YES
+    Ponding Allowed ........ YES
+    Water Quality .......... NO
+  Infiltration Method ...... GREEN_AMPT
+  Flow Routing Method ...... DYNWAVE
+  Surcharge Method ......... EXTRAN
+  Starting Date ............ 01/01/2025 00:00:00
+  Ending Date .............. 01/01/2025 06:00:00
+  Antecedent Dry Days ...... 0.0
+  Report Time Step ......... 00:05:00
+  Wet Time Step ............ 00:00:30
+  Dry Time Step ............ 00:05:00
+  Routing Time Step ........ 10.00 sec
+  Variable Time Step ....... YES
+  Maximum Trials ........... 8
+  Number of Threads ........ 1
+  Head Tolerance ........... 0.005000 ft
+  
+  
+  **************************        Volume         Depth
+  Runoff Quantity Continuity     acre-feet        inches
+  **************************     ---------       -------
+  Total Precipitation ......       221.182         2.000
+  Evaporation Loss .........         0.000         0.000
+  Infiltration Loss ........        45.958         0.416
+  Surface Runoff ...........       154.981         1.401
+  Final Storage ............        20.285         0.183
+  Continuity Error (%) .....        -0.019
+  
+  
+  **************************        Volume        Volume
+  Flow Routing Continuity        acre-feet      10^6 gal
+  **************************     ---------     ---------
+  Dry Weather Inflow .......         0.000         0.000
+  Wet Weather Inflow .......       154.921        50.483
+  Groundwater Inflow .......         0.000         0.000
+  RDII Inflow ..............         0.000         0.000
+  External Inflow ..........         0.000         0.000
+  External Outflow .........       112.611        36.696
+  Flooding Loss ............         0.000         0.000
+  Evaporation Loss .........         0.000         0.000
+  Exfiltration Loss ........         0.000         0.000
+  Initial Stored Volume ....         0.000         0.000
+  Final Stored Volume ......        43.135        14.056
+  Continuity Error (%) .....        -0.533
+  
+  
+  *************************
+  Highest Continuity Errors
+  *************************
+  Node J_EAST_PARK (3.17%)
+  
+  
+  ***************************
+  Time-Step Critical Elements
+  ***************************
+  None
+  
+  
+  ********************************
+  Highest Flow Instability Indexes
+  ********************************
+  All links are stable.
+  
+  
+  *********************************
+  Most Frequent Nonconverging Nodes
+  *********************************
+  Node OF_EAST (0.56%)
+  Node J_QN25 (0.28%)
+  Node J_QN27 (0.14%)
+  Node J_EAST_PARK (0.09%)
+  Node J_QN26 (0.05%)
+  
+  
+  *************************
+  Routing Time Step Summary
+  *************************
+  Minimum Time Step           :     9.50 sec
+  Average Time Step           :    10.00 sec
+  Maximum Time Step           :    10.00 sec
+  % of Time in Steady State   :     0.00
+  Average Iterations per Step :     2.05
+  % of Steps Not Converging   :     0.56
+  Time Step Frequencies       :
+     10.000 -  5.493 sec      :   100.00 %
+      5.493 -  3.017 sec      :     0.00 %
+      3.017 -  1.657 sec      :     0.00 %
+      1.657 -  0.910 sec      :     0.00 %
+      0.910 -  0.500 sec      :     0.00 %
+  
+  
+  ***************************
+  Subcatchment Runoff Summary
+  ***************************
+  
+  ------------------------------------------------------------------------------------------------------------------------------
+                            Total      Total      Total      Total     Imperv       Perv      Total       Total     Peak  Runoff
+                           Precip      Runon       Evap      Infil     Runoff     Runoff     Runoff      Runoff   Runoff   Coeff
+  Subcatchment                 in         in         in         in         in         in         in    10^6 gal      CFS
+  ------------------------------------------------------------------------------------------------------------------------------
+  SC_QN27                    2.00       0.00       0.00       0.56       1.28       0.00       1.28       15.80   131.44   0.642
+  SC_QN26                    2.00       0.00       0.00       0.34       1.47       0.00       1.47       16.48   139.62   0.734
+  SC_QN25                    2.00       0.00       0.00       0.34       1.45       0.01       1.46       18.22   155.42   0.728
+  
+
+  ***********************
+  LID Performance Summary
+  ***********************
+
+  --------------------------------------------------------------------------------------------------------------------
+                                         Total      Evap     Infil   Surface    Drain    Initial     Final  Continuity
+                                        Inflow      Loss      Loss   Outflow   Outflow   Storage   Storage       Error
+  Subcatchment      LID Control             in        in        in        in        in        in        in           %
+  --------------------------------------------------------------------------------------------------------------------
+  
+  ******************
+  Node Depth Summary
+  ******************
+  
+  ---------------------------------------------------------------------------------
+                                 Average  Maximum  Maximum  Time of Max    Reported
+                                   Depth    Depth      HGL   Occurrence   Max Depth
+  Node                 Type         Feet     Feet     Feet  days hr:min        Feet
+  ---------------------------------------------------------------------------------
+  J_QN27               JUNCTION     6.87    13.52    77.41     0  05:04       13.52
+  J_QN26               JUNCTION    10.54    19.29    70.15     0  05:07       19.27
+  J_QN25               JUNCTION    17.37    30.78    66.26     0  05:08       30.78
+  J_EAST_PARK          JUNCTION    19.79    30.11    45.11     0  05:45       30.11
+  OF_EAST              OUTFALL      3.88     4.78    14.78     0  05:45        4.78
+  
+  
+  *******************
+  Node Inflow Summary
+  *******************
+  
+  -------------------------------------------------------------------------------------------------
+                                  Maximum  Maximum                  Lateral       Total        Flow
+                                  Lateral    Total  Time of Max      Inflow      Inflow     Balance
+                                   Inflow   Inflow   Occurrence      Volume      Volume       Error
+  Node                 Type           CFS      CFS  days hr:min    10^6 gal    10^6 gal     Percent
+  -------------------------------------------------------------------------------------------------
+  J_QN27               JUNCTION    131.44   131.44     0  05:00        15.8        15.8       0.465
+  J_QN26               JUNCTION    139.62   139.62     0  05:00        16.5        16.5       1.086
+  J_QN25               JUNCTION    155.42   155.42     0  05:00        18.2        18.2       0.736
+  J_EAST_PARK          JUNCTION      0.00   358.26     0  05:02           0        46.9       3.278
+  OF_EAST              OUTFALL       0.00   306.09     0  05:45           0        36.7       0.000
+  
+  
+  **********************
+  Node Surcharge Summary
+  **********************
+  
+  Surcharging occurs when water rises above the top of the highest conduit.
+  ---------------------------------------------------------------------
+                                               Max. Height   Min. Depth
+                                   Hours       Above Crown    Below Rim
+  Node                 Type      Surcharged           Feet         Feet
+  ---------------------------------------------------------------------
+  J_QN27               JUNCTION        3.00          9.519        0.000
+  J_QN26               JUNCTION        4.04         15.290        0.000
+  J_QN25               JUNCTION        4.79         26.780        0.000
+  J_EAST_PARK          JUNCTION        4.97         24.109        0.000
+  
+  
+  *********************
+  Node Flooding Summary
+  *********************
+  
+  Flooding refers to all water that overflows a node, whether it ponds or not.
+  --------------------------------------------------------------------------
+                                                             Total   Maximum
+                                 Maximum   Time of Max       Flood    Ponded
+                        Hours       Rate    Occurrence      Volume     Depth
+  Node                 Flooded       CFS   days hr:min    10^6 gal      Feet
+  --------------------------------------------------------------------------
+  J_QN27                  2.99     13.50      0  05:00       0.630     3.519
+  J_QN26                  4.03     23.17      0  04:45       1.608     9.290
+  J_QN25                  4.75     41.29      0  02:46       3.475    20.780
+  J_EAST_PARK             4.97    101.26      0  02:00       9.019    15.109
+  
+  
+  ***********************
+  Outfall Loading Summary
+  ***********************
+  
+  -----------------------------------------------------------
+                         Flow       Avg       Max       Total
+                         Freq      Flow      Flow      Volume
+  Outfall Node           Pcnt       CFS       CFS    10^6 gal
+  -----------------------------------------------------------
+  OF_EAST               98.15    231.36    306.09      36.693
+  -----------------------------------------------------------
+  System                98.15    231.36    306.09      36.693
+  
+  
+  ********************
+  Link Flow Summary
+  ********************
+  
+  -----------------------------------------------------------------------------
+                                 Maximum  Time of Max   Maximum    Max/    Max/
+                                  |Flow|   Occurrence   |Veloc|    Full    Full
+  Link                 Type          CFS  days hr:min    ft/sec    Flow   Depth
+  -----------------------------------------------------------------------------
+  C27_E                CONDUIT    124.68     0  02:44     10.21    0.88    1.00
+  C26_E                CONDUIT    119.76     0  02:00      9.53    0.88    1.00
+  C25_E                CONDUIT    123.94     0  05:04      9.86    1.04    1.00
+  CE_OUT               CONDUIT    306.09     0  05:45     11.44    2.50    0.90
+  
+  
+  ***************************
+  Flow Classification Summary
+  ***************************
+  
+  -------------------------------------------------------------------------------------
+                      Adjusted    ---------- Fraction of Time in Flow Class ---------- 
+                       /Actual         Up    Down  Sub   Sup   Up    Down  Norm  Inlet 
+  Conduit               Length    Dry  Dry   Dry   Crit  Crit  Crit  Crit  Ltd   Ctrl  
+  -------------------------------------------------------------------------------------
+  C27_E                   1.00   0.00  0.00  0.00  0.90  0.10  0.00  0.00  0.23  0.00
+  C26_E                   1.00   0.00  0.00  0.00  0.90  0.10  0.00  0.00  0.14  0.00
+  C25_E                   1.00   0.00  0.00  0.00  0.90  0.10  0.00  0.00  0.08  0.00
+  CE_OUT                  1.00   0.00  0.00  0.00  1.00  0.00  0.00  0.00  0.00  0.00
+  
+  
+  *************************
+  Conduit Surcharge Summary
+  *************************
+  
+  ----------------------------------------------------------------------------
+                                                           Hours        Hours 
+                         --------- Hours Full --------   Above Full   Capacity
+  Conduit                Both Ends  Upstream  Dnstream   Normal Flow   Limited
+  ----------------------------------------------------------------------------
+  C27_E                       3.00      3.00      5.15      0.01         0.01
+  C26_E                       4.04      4.04      5.15      0.01         0.01
+  C25_E                       4.79      4.79      5.15      1.17         1.17
+  CE_OUT                      0.01      4.97      0.01      5.01         0.01
+  
+
+  Analysis begun on:  Fri Jan 16 15:48:18 2026
+  Analysis ended on:  Fri Jan 16 15:48:18 2026
+  Total elapsed time: < 1 sec

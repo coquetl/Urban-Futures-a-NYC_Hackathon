@@ -1,0 +1,133 @@
+[TITLE]
+;;Project Title/Notes
+
+[OPTIONS]
+;;Option             Value
+FLOW_UNITS           CFS
+INFILTRATION         GREEN_AMPT
+FLOW_ROUTING         DYNWAVE
+LINK_OFFSETS         DEPTH
+MIN_SLOPE            0
+ALLOW_PONDING        YES
+SKIP_STEADY_STATE    NO
+
+START_DATE           01/01/2025
+START_TIME           00:00:00
+REPORT_START_DATE    01/01/2025
+REPORT_START_TIME    00:00:00
+END_DATE             01/01/2025
+END_TIME             06:00:00
+SWEEP_START          1/1
+SWEEP_END            12/31
+DRY_DAYS             0
+REPORT_STEP          00:05:00
+WET_STEP             00:00:30
+DRY_STEP             00:05:00
+ROUTING_STEP         0:00:10 
+RULE_STEP            00:00:00
+
+INERTIAL_DAMPING     PARTIAL
+NORMAL_FLOW_LIMITED  BOTH
+FORCE_MAIN_EQUATION  H-W
+VARIABLE_STEP        0.75
+LENGTHENING_STEP     0
+MIN_SURFAREA         0
+MAX_TRIALS           0
+HEAD_TOLERANCE       0
+SYS_FLOW_TOL         5
+LAT_FLOW_TOL         5
+MINIMUM_STEP         0.5
+THREADS              1
+
+[EVAPORATION]
+;;Data Source    Parameters
+;;-------------- ----------------
+CONSTANT         0.0
+DRY_ONLY         NO
+
+[RAINGAGES]
+;;Name           Format    Interval SCF      Source    
+;;-------------- --------- ------ ------ ----------
+RG1              INTENSITY 1:00     1.0      TIMESERIES TS_rain_2in     
+
+[SUBCATCHMENTS]
+;;Name           Rain Gage        Outlet           Area     %Imperv  Width    %Slope   CurbLen  SnowPack        
+;;-------------- ---------------- ---------------- -------- -------- -------- -------- -------- ----------------
+SC_QN27          RG1              J_QN27           452.87   72.0     4000     1.0      0                        
+SC_QN26          RG1              J_QN26           413.31   83.0     3800     1.0      0                        
+SC_QN25          RG1              J_QN25           460.91   82.0     4200     1.0      0                        
+
+[SUBAREAS]
+;;Subcatchment   N-Imperv   N-Perv     S-Imperv   S-Perv     PctZero    RouteTo    PctRouted 
+;;-------------- ---------- ---------- ---------- ---------- ---------- ---------- ----------
+SC_QN27          0.015      0.25       0.05       0.10       25         OUTLET    
+SC_QN26          0.015      0.25       0.05       0.10       25         OUTLET    
+SC_QN25          0.015      0.25       0.05       0.10       25         OUTLET    
+
+[INFILTRATION]
+;;Subcatchment   Param1     Param2     Param3     Param4     Param5    
+;;-------------- ---------- ---------- ---------- ---------- ----------
+SC_QN27          3.5        0.25       0.20       7          0         
+SC_QN26          3.5        0.20       0.20       7          0         
+SC_QN25          3.5        0.18       0.20       7          0         
+
+[LID_CONTROLS]
+;;Name           Type/Layer Parameters
+;;-------------- ---------- ----------
+RG_VEG_OFF_SED_LOW BC
+RG_VEG_OFF_SED_LOW SURFACE    0.50       0.10       0.100      1.0        0         
+RG_VEG_OFF_SED_LOW SOIL       1.50       0.45       0.20       0.10       0.600      3.5        10        
+RG_VEG_OFF_SED_LOW STORAGE    1.00       0.75       0.10       0          NO        
+RG_VEG_OFF_SED_LOW DRAIN      0.50       0.50       0.0        0          0          0                    
+
+[LID_USAGE]
+;;Subcatchment   LID Process      Number  Area       Width      InitSat    FromImp    ToPerv     RptFile                  DrainTo          FromPerv  
+;;-------------- ---------------- ------- ---------- ---------- ---------- ---------- ---------- ------------------------ ---------------- ----------
+SC_QN27          RG_VEG_OFF_SED_LOW 1       15330.0    10         0          100        0          *                        *                0               
+SC_QN26          RG_VEG_OFF_SED_LOW 1       15399.0    10         0          100        0          *                        *                0               
+SC_QN25          RG_VEG_OFF_SED_LOW 1       21804.0    10         0          100        0          *                        *                0               
+
+[JUNCTIONS]
+;;Name           Elevation  MaxDepth   InitDepth  SurDepth   Aponded   
+;;-------------- ---------- ---------- ---------- ---------- ----------
+J_QN27           63.89      10         0          0          20000     
+J_QN26           50.86      10         0          0          20000     
+J_QN25           35.48      10         0          0          20000     
+J_EAST_PARK      15.00      15         0          0          60000     
+
+[OUTFALLS]
+;;Name           Elevation  Type       Stage Data       Gated    Route To        
+;;-------------- ---------- ---------- ---------------- -------- ----------------
+OF_EAST          10.00      FREE                        NO                       
+
+[CONDUITS]
+;;Name           From Node        To Node          Length     Roughness  InOffset   OutOffset  InitFlow   MaxFlow   
+;;-------------- ---------------- ---------------- ---------- ---------- ---------- ---------- ---------- ----------
+C27_E            J_QN27           J_EAST_PARK      5000       0.013      0          0          0          0         
+C26_E            J_QN26           J_EAST_PARK      4000       0.013      0          0          0          0         
+C25_E            J_QN25           J_EAST_PARK      3000       0.013      0          0          0          0         
+CE_OUT           J_EAST_PARK      OF_EAST          6000       0.013      0          0          0          0         
+
+[XSECTIONS]
+;;Link           Shape        Geom1            Geom2      Geom3      Geom4      Barrels    Culvert   
+;;-------------- ------------ ---------------- ---------- ---------- ---------- ---------- ----------
+C27_E            CIRCULAR     4                0          0          0          1                    
+C26_E            CIRCULAR     4                0          0          0          1                    
+C25_E            CIRCULAR     4                0          0          0          1                    
+CE_OUT           CIRCULAR     6                0          0          0          1                    
+
+[TIMESERIES]
+;;Name           Date       Time       Value     
+;;-------------- ---------- ---------- ----------
+TS_rain_2in      01/01/2025 00:00      0.40      
+TS_rain_2in      01/01/2025 01:00      0.40      
+TS_rain_2in      01/01/2025 02:00      0.40      
+TS_rain_2in      01/01/2025 03:00      0.40      
+TS_rain_2in      01/01/2025 04:00      0.40      
+
+[REPORT]
+;;Reporting Options
+SUBCATCHMENTS ALL
+NODES ALL
+LINKS ALL
+

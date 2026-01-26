@@ -1,32 +1,34 @@
-# 🌆 Urban-Futures-a-NYC_Hackathon
+# Urban-Futures-a-NYC_Hackathon
 
 **Co-creating Climate Resilience in New York City**  
 Presented by the **American Museum of Natural History** and **LEAP / NSF**  
 In collaboration with **NVIDIA** and **STARR Whitehouse**
 
+
+---
+
+## 🌆 Team project description:
+The presentation of our project with the details is file Hadrosaur Footprints January 2026 Hackathon FINAL PRESENTATION.pdf
+
+Our project is composed of two parts:
+
+1) Flooding Simulation
+
+2) App Rain Garden Decision support tool with interactive map
+Accessible here : [Rain Garden Decision Tool](file:///C:/Users/lcoqu/Documents/LEA/8_VIE%20NY/LEAP/Dashboard%20app/dashboard.html)
+
+---
+
+
 ---
 
 ## 📘 Program Information & Resources
 
-Please refer to the Canva workspace for program information, schedules, datasets, resources, and computing instructions:
+Canva workspace for program information, schedules, datasets, resources, and computing instructions:
 
 🔗 https://www.canva.com/design/DAG9wIqujLE/xNU1ImmGPbOkMAmWXa7M0w/view?utm_content=DAG9wIqujLE&utm_campaign=designshare&utm_medium=link&utm_source=viewer
 
----
 
-## 🗺️ Downscaled Climate & Weather Data
-
-The downscaled dataset used in this project was developed through a **collaboration between LEAP and NVIDIA**.
-
-Using **AI-based diffusion methods**, large-scale climate and weather variables were transformed into **finer spatial resolutions**, enabling more localized analysis across New York City. These techniques allow high-level atmospheric information to be translated into neighborhood-scale signals suitable for urban risk assessment and resilience planning.
-
-📓 For data access and usage guidance, please refer to:
-
-- **`hackathon-2026.ipynb`** — Downscaled data access and exploration guide
-
-> *Note:* Full methodological documentation is forthcoming and will be updated as additional details become available.
-
----
 
 ## 🤖 AI Resilience Agent — *The Resilience Agent*
 
@@ -51,16 +53,6 @@ Together, these components enable users to explore **where risks exist, why they
 
 
 ## 🤝 Acknowledgements
-
-This project was developed as part of the **Urban Futures NYC Hackathon**, bringing together researchers, students, technologists, and practitioners to explore how AI and Earth science can support urban climate resilience.
-
-Special thanks to:
-- **American Museum of Natural History**
-- **LEAP / NSF**
-- **NVIDIA**
-- **STARR Whitehouse**
-
----
 
 ## Team : Hadrosaur Footprints
 

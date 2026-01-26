@@ -49,14 +49,6 @@ The **Resilience Agent** is an AI-powered system designed to support climate res
 
 Together, these components enable users to explore **where risks exist, why they matter, and how they manifest on the ground**, supporting more informed, transparent, and equitable resilience decisions.
 
----
-
-## 📓 Notebooks & Computing Instructions
-
-- **`hackathon-2026.ipynb`** — Downscaled data access and guidance  
-- Additional notebooks and documentation will be added as the project evolves.
-
----
 
 ## 🤝 Acknowledgements
 
